@@ -1,0 +1,101 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "/home/drago/Downloads/images/monster_fastfetch.png",
+    "width": 32,
+    "height": 10,
+    "padding": {
+      "top": 7,
+      "left": 1,
+      "right": 5
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 12
+    },
+    "color": {
+      "keys": "#9ab1cb",
+      "title": "#ced6df",
+      "separator": "#666666"
+    }
+  },
+  "modules": [
+    "break",
+    "break",
+    {
+      "type": "title",
+      "format": "{user-name-colored}{at-symbol-colored}{host-name-colored}"
+    },
+    "break",
+    {
+      "type": "os",
+      "key": "  OS",
+      "format": "{pretty-name} {arch}"
+    },
+    {
+      "type": "kernel",
+      "key": "  Kernel",
+      "format": "{release}"
+    },
+    {
+      "type": "uptime",
+      "key": "󰥔  Uptime"
+    },
+    {
+      "type": "command",
+      "key": "󰔟  OS Age",
+      "text": "bash -c 'd=$(stat -c %W /); [ \"$d\" -gt 0 ] && echo $(( ($(date +%s) - d) / 86400 )) days || echo Unknown'"
+    },
+    {
+      "type": "packages",
+      "key": "󰏖  Pkgs",
+      "format": "{pacman} pacman"
+    },
+    "break",
+    {
+      "type": "wm",
+      "key": "  WM",
+      "format": "{pretty-name} · {protocol-name}"
+    },
+    {
+      "type": "shell",
+      "key": "  Shell"
+    },
+    {
+      "type": "terminal",
+      "key": "  Term"
+    },
+    "break",
+    {
+      "type": "cpu",
+      "key": "  CPU",
+      "format": "{name} · {cores-physical}C/{cores-logical}T"
+    },
+    {
+      "type": "gpu",
+      "key": "󰢮  GPU",
+      "hideType": "integrated",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "  RAM",
+      "format": "{used} / {total}"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊  Disk",
+      "folders": "/",
+      "format": "{size-used} / {size-total}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;206;214;223m●  \u001b[38;2;154;177;203m●  \u001b[38;2;147;150;200m●  \u001b[38;2;164;204;209m●  \u001b[38;2;145;153;161m●\u001b[0m"
+    },
+    "break"
+  ]
+}
